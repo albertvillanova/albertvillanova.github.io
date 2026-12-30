@@ -9,3 +9,21 @@
 
 // If you want to turn off dark background for syntax highlighting, comment or delete the below line.
 @import "minima/fastpages-dracula-highlight"; 
+
+// Introduction in the home page
+.home > p {
+  font-size: 20px;
+  color: #515151;
+}
+
+// Hugging Face icon: not in the Font Awesome version loaded by minima
+.social-media-list .fa-hugging-face::before {
+  content: "";
+  display: inline-block;
+  width: 1.1em;
+  height: 1.1em;
+  vertical-align: middle;
+  background-color: currentColor;
+  -webkit-mask: url("/assets/images/huggingface.svg") center / contain no-repeat;
+  mask: url("/assets/images/huggingface.svg") center / contain no-repeat;
+}
