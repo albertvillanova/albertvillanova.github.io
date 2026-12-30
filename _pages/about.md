@@ -4,7 +4,7 @@ title: About
 permalink: /about/
 ---
 
-I'm a Machine Learning Engineer at Hugging Face, where I maintain [TRL](https://github.com/huggingface/trl), the library for post-training language models, and [smolagents](https://github.com/huggingface/smolagents), the library for agents that think in code. I'm the top contributor to both, and the second one to [Datasets](https://github.com/huggingface/datasets), where I started.
+I'm a Machine Learning Engineer at Hugging Face, where I'm one of the core maintainers of [TRL](https://github.com/huggingface/trl), the library for post-training language models. I also maintain [smolagents](https://github.com/huggingface/smolagents), the library for agents that think in code, and I started with [Datasets](https://github.com/huggingface/datasets), the library to share and process datasets.
 
 ## It started with a broken URL
 
