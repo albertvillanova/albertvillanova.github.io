@@ -1,1 +1,1 @@
-Sitemap: /sitemap.xml
+Sitemap: https://albertvillanova.github.io/sitemap.xml

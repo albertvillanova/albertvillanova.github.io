@@ -3,40 +3,26 @@
   <meta charset="utf-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="twitter:card" content="summary_large_image" /><!-- Begin Jekyll SEO tag v2.8.0 -->
+  <meta name="twitter:card" content="summary_large_image" /><!-- Begin Jekyll SEO tag v2.9.1 -->
 <title>sqlite3: SQLite in Python | Albert Villanova del Moral</title>
-<meta name="generator" content="Jekyll v4.1.1" />
+<meta name="generator" content="Jekyll v4.4.1" />
 <meta property="og:title" content="sqlite3: SQLite in Python" />
 <meta name="author" content="Albert Villanova del Moral" />
 <meta property="og:locale" content="en_US" />
 <meta name="description" content="Python Standard Library SQL interface" />
-<meta property="og:description" content="Python Standard Library SQL interface" />
-<link rel="canonical" href="/til/2021/10/30/sqlite3.html" />
-<meta property="og:url" content="/til/2021/10/30/sqlite3.html" />
+<meta name="twitter:description" property="og:description" content="Python Standard Library SQL interface" />
+<link rel="canonical" href="https://albertvillanova.github.io/til/2021/10/30/sqlite3.html" />
+<meta property="og:url" content="https://albertvillanova.github.io/til/2021/10/30/sqlite3.html" />
 <meta property="og:site_name" content="Albert Villanova del Moral" />
 <meta property="og:type" content="article" />
-<meta property="article:published_time" content="2021-10-30T00:00:00-05:00" />
+<meta property="article:published_time" content="2021-10-30T00:00:00+00:00" />
+<meta property="article:modified_time" content="2021-10-30T00:00:00+00:00" />
 <meta name="twitter:card" content="summary" />
-<meta property="twitter:title" content="sqlite3: SQLite in Python" />
+<meta name="twitter:title" content="sqlite3: SQLite in Python" />
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Albert Villanova del Moral"},"dateModified":"2021-10-30T00:00:00-05:00","datePublished":"2021-10-30T00:00:00-05:00","description":"Python Standard Library SQL interface","headline":"sqlite3: SQLite in Python","mainEntityOfPage":{"@type":"WebPage","@id":"/til/2021/10/30/sqlite3.html"},"url":"/til/2021/10/30/sqlite3.html"}</script>
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Albert Villanova del Moral"},"dateModified":"2021-10-30T00:00:00+00:00","datePublished":"2021-10-30T00:00:00+00:00","description":"Python Standard Library SQL interface","headline":"sqlite3: SQLite in Python","mainEntityOfPage":{"@type":"WebPage","@id":"https://albertvillanova.github.io/til/2021/10/30/sqlite3.html"},"url":"https://albertvillanova.github.io/til/2021/10/30/sqlite3.html"}</script>
 <!-- End Jekyll SEO tag -->
-<link rel="stylesheet" href="/assets/css/style.css"><link type="application/atom+xml" rel="alternate" href="/feed.xml" title="Albert Villanova del Moral" /><!-- the google_analytics_id gets auto inserted from the config file -->
-
-
-
-<!-- Global site tag (gtag.js) - Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=UA-177613528-1"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'UA-177613528-1');
-</script>
-
-
-<link rel="shortcut icon" type="image/x-icon" href="/assets/images/favicon/favicon.ico"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Primer/15.2.0/primer.css" integrity="sha512-xTz2ys4coGAOz8vuV1NcQBkgVmKhsSEtjbqyMJbBHRplFuvKIUo6xhLHpAyPt9mfR6twHJgn9OgVLuqOvjeBhg==" crossorigin="anonymous" />
+<link rel="stylesheet" href="/assets/css/style.css"><link type="application/atom+xml" rel="alternate" href="https://albertvillanova.github.io/feed.xml" title="Albert Villanova del Moral" /><link rel="shortcut icon" type="image/x-icon" href="/assets/images/favicon/favicon.ico"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Primer/15.2.0/primer.css" integrity="sha512-xTz2ys4coGAOz8vuV1NcQBkgVmKhsSEtjbqyMJbBHRplFuvKIUo6xhLHpAyPt9mfR6twHJgn9OgVLuqOvjeBhg==" crossorigin="anonymous" />
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.14.0/css/all.min.css" integrity="sha512-1PKOgIY59xJ8Co8+NE6FZ+LOAZKjy+KY8iq0G4B3CyeY6wYHN3yt9PW0XpSriVlkMXe40PTKnXrLnZ9+fkDaog==" crossorigin="anonymous" />
 
 <script>
@@ -96,7 +82,7 @@ window.onload = wrap_img;
         <article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
 
   <header class="post-header">
-    <h1 class="post-title p-name" itemprop="name headline">sqlite3: SQLite in Python</h1><p class="page-description">Python Standard Library SQL interface</p><p class="post-meta post-meta-title"><time class="dt-published" datetime="2021-10-30T00:00:00-05:00" itemprop="datePublished">
+    <h1 class="post-title p-name" itemprop="name headline">sqlite3: SQLite in Python</h1><p class="page-description">Python Standard Library SQL interface</p><p class="post-meta post-meta-title"><time class="dt-published" datetime="2021-10-30T00:00:00+00:00" itemprop="datePublished">
         30 October 2021
       </time>
        • <span class="read-time" title="Estimated read time">
@@ -128,46 +114,46 @@ window.onload = wrap_img;
 <code class="language-plaintext highlighter-rouge">sqlite3</code>. It requires SQLite 3.7.15 or newer.</p>
 
 <p>First, import the <code class="language-plaintext highlighter-rouge">sqlite3</code> module:</p>
-<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kn">import</span> <span class="nn">sqlite3</span>
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kn">import</span> <span class="n">sqlite3</span>
 </code></pre></div></div>
 
 <p>Then, connect to the SQLite database file and create a cursor:</p>
-<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">db</span> <span class="o">=</span> <span class="s">"example.db"</span>
-<span class="n">con</span> <span class="o">=</span> <span class="n">sqlite3</span><span class="p">.</span><span class="n">connect</span><span class="p">(</span><span class="n">db</span><span class="p">)</span>
-<span class="n">cur</span> <span class="o">=</span> <span class="n">con</span><span class="p">.</span><span class="n">cursor</span><span class="p">()</span>
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">db</span> <span class="o">=</span> <span class="sh">"</span><span class="s">example.db</span><span class="sh">"</span>
+<span class="n">con</span> <span class="o">=</span> <span class="n">sqlite3</span><span class="p">.</span><span class="nf">connect</span><span class="p">(</span><span class="n">db</span><span class="p">)</span>
+<span class="n">cur</span> <span class="o">=</span> <span class="n">con</span><span class="p">.</span><span class="nf">cursor</span><span class="p">()</span>
 </code></pre></div></div>
 
 <p>To get the list of all the tables in the database:</p>
-<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">tables</span> <span class="o">=</span> <span class="n">cur</span><span class="p">.</span><span class="n">execute</span><span class="p">(</span><span class="s">"SELECT name FROM sqlite_schema WHERE type='table'"</span><span class="p">).</span><span class="n">fetchall</span><span class="p">()</span>
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">tables</span> <span class="o">=</span> <span class="n">cur</span><span class="p">.</span><span class="nf">execute</span><span class="p">(</span><span class="sh">"</span><span class="s">SELECT name FROM sqlite_schema WHERE type=</span><span class="sh">'</span><span class="s">table</span><span class="sh">'"</span><span class="p">).</span><span class="nf">fetchall</span><span class="p">()</span>
 </code></pre></div></div>
 
 <p>To get a single table name:</p>
-<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">tables</span> <span class="o">=</span> <span class="n">cur</span><span class="p">.</span><span class="n">execute</span><span class="p">(</span><span class="s">"SELECT name FROM sqlite_schema WHERE type='table'"</span><span class="p">).</span><span class="n">fetchall</span><span class="p">()</span>
-<span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">tables</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span> <span class="c1"># length can be 0 (no table) or &gt;1 (more than one table)
-</span>    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">tables</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="nb">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s">"The database </span><span class="si">{</span><span class="n">db</span><span class="si">}</span><span class="s"> contains no table."</span><span class="p">)</span>
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">tables</span> <span class="o">=</span> <span class="n">cur</span><span class="p">.</span><span class="nf">execute</span><span class="p">(</span><span class="sh">"</span><span class="s">SELECT name FROM sqlite_schema WHERE type=</span><span class="sh">'</span><span class="s">table</span><span class="sh">'"</span><span class="p">).</span><span class="nf">fetchall</span><span class="p">()</span>
+<span class="k">if</span> <span class="nf">len</span><span class="p">(</span><span class="n">tables</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span> <span class="c1"># length can be 0 (no table) or &gt;1 (more than one table)
+</span>    <span class="k">if</span> <span class="nf">len</span><span class="p">(</span><span class="n">tables</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="nc">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="sh">"</span><span class="s">The database </span><span class="si">{</span><span class="n">db</span><span class="si">}</span><span class="s"> contains no table.</span><span class="sh">"</span><span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="nb">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s">"The database </span><span class="si">{</span><span class="n">db</span><span class="si">}</span><span class="s"> contains more than one table: </span><span class="si">{</span><span class="p">[</span><span class="n">table</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">table</span> <span class="ow">in</span> <span class="n">tables</span><span class="p">]</span><span class="si">}</span><span class="s">."</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="nc">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="sh">"</span><span class="s">The database </span><span class="si">{</span><span class="n">db</span><span class="si">}</span><span class="s"> contains more than one table: </span><span class="si">{</span><span class="p">[</span><span class="n">table</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">table</span> <span class="ow">in</span> <span class="n">tables</span><span class="p">]</span><span class="si">}</span><span class="s">.</span><span class="sh">"</span><span class="p">)</span>
 <span class="n">table_name</span> <span class="o">=</span> <span class="n">tables</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>
 </code></pre></div></div>
 <p>If we are sure there is only a single table:</p>
-<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">table_name</span> <span class="o">=</span> <span class="n">cur</span><span class="p">.</span><span class="n">execute</span><span class="p">(</span><span class="s">"SELECT name FROM sqlite_schema WHERE type='table'"</span><span class="p">).</span><span class="n">fetchone</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span>
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">table_name</span> <span class="o">=</span> <span class="n">cur</span><span class="p">.</span><span class="nf">execute</span><span class="p">(</span><span class="sh">"</span><span class="s">SELECT name FROM sqlite_schema WHERE type=</span><span class="sh">'</span><span class="s">table</span><span class="sh">'"</span><span class="p">).</span><span class="nf">fetchone</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span>
 </code></pre></div></div>
 
 <p>To iterate over the rows of the table <code class="language-plaintext highlighter-rouge">table_name</code>:</p>
 <div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">cur</span><span class="p">.</span><span class="n">row_factory</span> <span class="o">=</span> <span class="n">sqlite3</span><span class="p">.</span><span class="n">Row</span>
 
-<span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">cur</span><span class="p">.</span><span class="n">execute</span><span class="p">(</span><span class="sa">f</span><span class="s">"SELECT * FROM </span><span class="si">{</span><span class="n">table_name</span><span class="si">}</span><span class="s">"</span><span class="p">):</span>
-    <span class="k">print</span><span class="p">(</span><span class="nb">dict</span><span class="p">(</span><span class="n">row</span><span class="p">))</span>
+<span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">cur</span><span class="p">.</span><span class="nf">execute</span><span class="p">(</span><span class="sa">f</span><span class="sh">"</span><span class="s">SELECT * FROM </span><span class="si">{</span><span class="n">table_name</span><span class="si">}</span><span class="sh">"</span><span class="p">):</span>
+    <span class="nf">print</span><span class="p">(</span><span class="nf">dict</span><span class="p">(</span><span class="n">row</span><span class="p">))</span>
 </code></pre></div></div>
-<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="s">'date'</span><span class="p">:</span> <span class="s">'2006-01-05'</span><span class="p">,</span> <span class="s">'trans'</span><span class="p">:</span> <span class="s">'BUY'</span><span class="p">,</span> <span class="s">'symbol'</span><span class="p">:</span> <span class="s">'RHAT'</span><span class="p">,</span> <span class="s">'qty'</span><span class="p">:</span> <span class="mf">100.0</span><span class="p">,</span> <span class="s">'price'</span><span class="p">:</span> <span class="mf">35.14</span><span class="p">}</span>
-<span class="p">{</span><span class="s">'date'</span><span class="p">:</span> <span class="s">'2006-03-28'</span><span class="p">,</span> <span class="s">'trans'</span><span class="p">:</span> <span class="s">'BUY'</span><span class="p">,</span> <span class="s">'symbol'</span><span class="p">:</span> <span class="s">'IBM'</span><span class="p">,</span> <span class="s">'qty'</span><span class="p">:</span> <span class="mf">1000.0</span><span class="p">,</span> <span class="s">'price'</span><span class="p">:</span> <span class="mf">45.0</span><span class="p">}</span>
-<span class="p">{</span><span class="s">'date'</span><span class="p">:</span> <span class="s">'2006-04-06'</span><span class="p">,</span> <span class="s">'trans'</span><span class="p">:</span> <span class="s">'SELL'</span><span class="p">,</span> <span class="s">'symbol'</span><span class="p">:</span> <span class="s">'IBM'</span><span class="p">,</span> <span class="s">'qty'</span><span class="p">:</span> <span class="mf">500.0</span><span class="p">,</span> <span class="s">'price'</span><span class="p">:</span> <span class="mf">53.0</span><span class="p">}</span>
-<span class="p">{</span><span class="s">'date'</span><span class="p">:</span> <span class="s">'2006-04-05'</span><span class="p">,</span> <span class="s">'trans'</span><span class="p">:</span> <span class="s">'BUY'</span><span class="p">,</span> <span class="s">'symbol'</span><span class="p">:</span> <span class="s">'MSFT'</span><span class="p">,</span> <span class="s">'qty'</span><span class="p">:</span> <span class="mf">1000.0</span><span class="p">,</span> <span class="s">'price'</span><span class="p">:</span> <span class="mf">72.0</span><span class="p">}</span>
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="sh">'</span><span class="s">date</span><span class="sh">'</span><span class="p">:</span> <span class="sh">'</span><span class="s">2006-01-05</span><span class="sh">'</span><span class="p">,</span> <span class="sh">'</span><span class="s">trans</span><span class="sh">'</span><span class="p">:</span> <span class="sh">'</span><span class="s">BUY</span><span class="sh">'</span><span class="p">,</span> <span class="sh">'</span><span class="s">symbol</span><span class="sh">'</span><span class="p">:</span> <span class="sh">'</span><span class="s">RHAT</span><span class="sh">'</span><span class="p">,</span> <span class="sh">'</span><span class="s">qty</span><span class="sh">'</span><span class="p">:</span> <span class="mf">100.0</span><span class="p">,</span> <span class="sh">'</span><span class="s">price</span><span class="sh">'</span><span class="p">:</span> <span class="mf">35.14</span><span class="p">}</span>
+<span class="p">{</span><span class="sh">'</span><span class="s">date</span><span class="sh">'</span><span class="p">:</span> <span class="sh">'</span><span class="s">2006-03-28</span><span class="sh">'</span><span class="p">,</span> <span class="sh">'</span><span class="s">trans</span><span class="sh">'</span><span class="p">:</span> <span class="sh">'</span><span class="s">BUY</span><span class="sh">'</span><span class="p">,</span> <span class="sh">'</span><span class="s">symbol</span><span class="sh">'</span><span class="p">:</span> <span class="sh">'</span><span class="s">IBM</span><span class="sh">'</span><span class="p">,</span> <span class="sh">'</span><span class="s">qty</span><span class="sh">'</span><span class="p">:</span> <span class="mf">1000.0</span><span class="p">,</span> <span class="sh">'</span><span class="s">price</span><span class="sh">'</span><span class="p">:</span> <span class="mf">45.0</span><span class="p">}</span>
+<span class="p">{</span><span class="sh">'</span><span class="s">date</span><span class="sh">'</span><span class="p">:</span> <span class="sh">'</span><span class="s">2006-04-06</span><span class="sh">'</span><span class="p">,</span> <span class="sh">'</span><span class="s">trans</span><span class="sh">'</span><span class="p">:</span> <span class="sh">'</span><span class="s">SELL</span><span class="sh">'</span><span class="p">,</span> <span class="sh">'</span><span class="s">symbol</span><span class="sh">'</span><span class="p">:</span> <span class="sh">'</span><span class="s">IBM</span><span class="sh">'</span><span class="p">,</span> <span class="sh">'</span><span class="s">qty</span><span class="sh">'</span><span class="p">:</span> <span class="mf">500.0</span><span class="p">,</span> <span class="sh">'</span><span class="s">price</span><span class="sh">'</span><span class="p">:</span> <span class="mf">53.0</span><span class="p">}</span>
+<span class="p">{</span><span class="sh">'</span><span class="s">date</span><span class="sh">'</span><span class="p">:</span> <span class="sh">'</span><span class="s">2006-04-05</span><span class="sh">'</span><span class="p">,</span> <span class="sh">'</span><span class="s">trans</span><span class="sh">'</span><span class="p">:</span> <span class="sh">'</span><span class="s">BUY</span><span class="sh">'</span><span class="p">,</span> <span class="sh">'</span><span class="s">symbol</span><span class="sh">'</span><span class="p">:</span> <span class="sh">'</span><span class="s">MSFT</span><span class="sh">'</span><span class="p">,</span> <span class="sh">'</span><span class="s">qty</span><span class="sh">'</span><span class="p">:</span> <span class="mf">1000.0</span><span class="p">,</span> <span class="sh">'</span><span class="s">price</span><span class="sh">'</span><span class="p">:</span> <span class="mf">72.0</span><span class="p">}</span>
 </code></pre></div></div>
 
 <p>At the end, close the connection:</p>
-<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">con</span><span class="p">.</span><span class="n">close</span><span class="p">()</span>
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">con</span><span class="p">.</span><span class="nf">close</span><span class="p">()</span>
 </code></pre></div></div>
 
   </div><a class="u-url" href="/til/2021/10/30/sqlite3.html" hidden></a>
@@ -211,7 +197,7 @@ window.onload = wrap_img;
     </a>
   </li>
   <li>
-    <a href="/feed.xml" target="_blank" title="Subscribe to syndication feed">
+    <a href="https://albertvillanova.github.io/feed.xml" target="_blank" title="Subscribe to syndication feed">
       <svg class="svg-icon grey" viewbox="0 0 16 16">
         <path d="M12.8 16C12.8 8.978 7.022 3.2 0 3.2V0c8.777 0 16 7.223 16 16h-3.2zM2.194
           11.61c1.21 0 2.195.985 2.195 2.196 0 1.21-.99 2.194-2.2 2.194C.98 16 0 15.017 0
