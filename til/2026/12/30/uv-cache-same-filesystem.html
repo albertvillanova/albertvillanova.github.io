@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="twitter:card" content="summary_large_image" /><!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>uv: Keep the cache on the same filesystem as your virtual environment | Albert Villanova del Moral</title>
+<meta name="generator" content="Jekyll v4.1.1" />
+<meta property="og:title" content="uv: Keep the cache on the same filesystem as your virtual environment" />
+<meta name="author" content="Albert Villanova del Moral" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="How to make uv installs of large packages like PyTorch faster and stop storing them twice" />
+<meta property="og:description" content="How to make uv installs of large packages like PyTorch faster and stop storing them twice" />
+<link rel="canonical" href="/til/2026/12/30/uv-cache-same-filesystem.html" />
+<meta property="og:url" content="/til/2026/12/30/uv-cache-same-filesystem.html" />
+<meta property="og:site_name" content="Albert Villanova del Moral" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-12-30T00:00:00-06:00" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="uv: Keep the cache on the same filesystem as your virtual environment" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Albert Villanova del Moral"},"dateModified":"2026-12-30T00:00:00-06:00","datePublished":"2026-12-30T00:00:00-06:00","description":"How to make uv installs of large packages like PyTorch faster and stop storing them twice","headline":"uv: Keep the cache on the same filesystem as your virtual environment","mainEntityOfPage":{"@type":"WebPage","@id":"/til/2026/12/30/uv-cache-same-filesystem.html"},"url":"/til/2026/12/30/uv-cache-same-filesystem.html"}</script>
+<!-- End Jekyll SEO tag -->
+<link rel="stylesheet" href="/assets/css/style.css"><link type="application/atom+xml" rel="alternate" href="/feed.xml" title="Albert Villanova del Moral" /><!-- the google_analytics_id gets auto inserted from the config file -->
+
+
+
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=UA-177613528-1"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'UA-177613528-1');
+</script>
+
+
+<link rel="shortcut icon" type="image/x-icon" href="/assets/images/favicon/favicon.ico"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Primer/15.2.0/primer.css" integrity="sha512-xTz2ys4coGAOz8vuV1NcQBkgVmKhsSEtjbqyMJbBHRplFuvKIUo6xhLHpAyPt9mfR6twHJgn9OgVLuqOvjeBhg==" crossorigin="anonymous" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.14.0/css/all.min.css" integrity="sha512-1PKOgIY59xJ8Co8+NE6FZ+LOAZKjy+KY8iq0G4B3CyeY6wYHN3yt9PW0XpSriVlkMXe40PTKnXrLnZ9+fkDaog==" crossorigin="anonymous" />
+
+<script>
+function wrap_img(fn) {
+    if (document.attachEvent ? document.readyState === "complete" : document.readyState !== "loading") {
+        var elements = document.querySelectorAll(".post img");
+        Array.prototype.forEach.call(elements, function(el, i) {
+            if (el.getAttribute("title") && (el.className != "emoji")) {
+                const caption = document.createElement('figcaption');
+                var node = document.createTextNode(el.getAttribute("title"));
+                caption.appendChild(node);
+                const wrapper = document.createElement('figure');
+                wrapper.className = 'image';
+                el.parentNode.insertBefore(wrapper, el);
+                el.parentNode.removeChild(el);
+                wrapper.appendChild(el);
+                wrapper.appendChild(caption);
+            }
+        });
+    } else { document.addEventListener('DOMContentLoaded', fn); }
+}
+window.onload = wrap_img;
+</script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function(){
+    // add link icon to anchor tags
+    var elem = document.querySelectorAll(".anchor-link")
+    elem.forEach(e => (e.innerHTML = '<i class="fas fa-link fa-xs"></i>'));
+    });
+</script>
+</head>
+<body><header class="site-header">
+
+  <div class="wrapper">
+    <a class="site-title" rel="author" href="/">Albert Villanova del Moral</a>
+      <nav class="site-nav">
+        <input type="checkbox" id="nav-trigger" />
+        <label for="nav-trigger">
+          <span class="menu-icon"></span>
+        </label>
+
+        <div class="nav-items">
+  <a class="nav-item" href="/about/">About</a>
+  <a class="nav-item" href="/blog/">Blog</a>
+  <a class="nav-item" href="/cv/">CV</a>
+  <a class="nav-item" href="/search/">Search</a>
+  <a class="nav-item" href="/tags/">Tags</a>
+  <a class="nav-item" href="/til/">TIL</a>
+</div>
+
+      </nav>
+  </div>
+</header>
+<main class="page-content" aria-label="Content">
+      <div class="wrapper">
+        <article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
+
+  <header class="post-header">
+    <h1 class="post-title p-name" itemprop="name headline">uv: Keep the cache on the same filesystem as your virtual environment</h1><p class="page-description">How to make uv installs of large packages like PyTorch faster and stop storing them twice</p><p class="post-meta post-meta-title"><time class="dt-published" datetime="2026-12-30T00:00:00-06:00" itemprop="datePublished">
+        30 December 2026
+      </time>
+       • <span class="read-time" title="Estimated read time">
+    
+    
+      1 min read
+    
+</span></p>
+
+    
+      <p class="category-tags"><i class="fas fa-tags category-tags-icon"></i></i> 
+      
+        <a class="category-tags-link" href="/tags/#uv">uv</a>
+        &nbsp;
+      
+        <a class="category-tags-link" href="/tags/#python">python</a>
+        &nbsp;
+      
+        <a class="category-tags-link" href="/tags/#pytorch">pytorch</a>
+        &nbsp;
+      
+        <a class="category-tags-link" href="/tags/#ci">ci</a>
+        
+      
+      </p>
+    
+
+    </header>
+
+  <div class="post-content e-content" itemprop="articleBody">
+    <p>Installing PyTorch with <code class="language-plaintext highlighter-rouge">uv</code> took 5 seconds even though every package was already in the cache. It should take 0.3.</p>
+
+<p>The hint was in a warning that is easy to ignore:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>warning: Failed to hardlink files; falling back to full copy.
+</code></pre></div></div>
+
+<p><code class="language-plaintext highlighter-rouge">uv</code> unpacks each package once, in its cache. It then tries to link those files into your virtual environment instead of copying them. A hardlink is a second name for the same file, so it is instant and takes no extra space, but it only works within one filesystem. If the cache is in your home directory and the project is on another disk or a mounted volume, <code class="language-plaintext highlighter-rouge">uv</code> has to copy everything.</p>
+
+<p>To check on Linux, compare the two device numbers:</p>
+
+<div class="language-shell highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">stat</span> <span class="nt">-c</span> <span class="s1">'%d %n'</span> <span class="s2">"</span><span class="si">$(</span>uv cache <span class="nb">dir</span><span class="si">)</span><span class="s2">"</span> .venv
+</code></pre></div></div>
+
+<p>If they differ, move the cache next to your environments:</p>
+
+<div class="language-shell highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">export </span><span class="nv">UV_CACHE_DIR</span><span class="o">=</span>/path/on/the/same/disk/.uv-cache
+</code></pre></div></div>
+
+<table>
+  <thead>
+    <tr>
+      <th>CPU-only PyTorch, packages already cached</th>
+      <th>Install time</th>
+      <th>Extra disk space</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Cache on another filesystem</td>
+      <td>4.6-5.1 s</td>
+      <td>851 MB</td>
+    </tr>
+    <tr>
+      <td>Cache on the same filesystem</td>
+      <td>0.3 s</td>
+      <td>7 MB</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>The gain grows with the package. With the much larger PyTorch build for AMD GPUs, the same change took the install from 2m37s to 31s, and the disk space from 30 GB to 15 GB. We now use it in TRL’s CI.</p>
+
+<h2 id="the-catch">The catch</h2>
+
+<p>Hardlinked files are shared. I added a line to a package inside one environment, and it appeared in my other environments, and even in new ones. <code class="language-plaintext highlighter-rouge">uv cache clean &lt;package&gt;</code> did not remove it; a full <code class="language-plaintext highlighter-rouge">uv cache clean</code> followed by a reinstall did. If you like to debug by editing <code class="language-plaintext highlighter-rouge">site-packages</code>, install that environment’s packages with <code class="language-plaintext highlighter-rouge">uv pip install --link-mode copy</code>.</p>
+
+<p>Tested with uv 0.14.0 and PyTorch 2.16.0 on Linux, on 2026-12-30: environments on ext4, cache on the same disk or on a RAM disk, three runs each.</p>
+
+<h2 id="references">References</h2>
+<ul>
+  <li>uv docs: <a href="https://docs.astral.sh/uv/concepts/cache/">Caching</a> and <a href="https://docs.astral.sh/uv/reference/settings/#link-mode">link-mode</a></li>
+  <li>The CI change: <a href="https://github.com/huggingface/trl/pull/8618">huggingface/trl#8618</a></li>
+</ul>
+
+  </div><a class="u-url" href="/til/2026/12/30/uv-cache-same-filesystem.html" hidden></a>
+</article>
+
+      </div>
+    </main><link id="fa-stylesheet" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.0.0/css/all.min.css">
+
+<footer class="site-footer h-card">
+  <data class="u-url" value="/"></data>
+
+  <div class="wrapper">
+
+    <div class="footer-col-wrapper">
+      <div class="footer-col">
+        <ul class="contact-list">
+          <li class="p-name">Albert Villanova del Moral</li>
+          
+        </ul>
+      </div>
+      <div class="footer-col">
+        <p>Artificial Intelligence, Machine Learning and Data Science consultant.</p>
+      </div>
+    </div>
+
+    <div class="social-links"><ul class="social-media-list"><li>
+    <a rel="me" href="" target="_blank" title="">
+      <span class="grey fa-brands fa- fa-lg"></span>
+    </a>
+  </li><li>
+    <a rel="me" href="" target="_blank" title="">
+      <span class="grey fa-brands fa- fa-lg"></span>
+    </a>
+  </li><li>
+    <a rel="me" href="" target="_blank" title="">
+      <span class="grey fa-brands fa- fa-lg"></span>
+    </a>
+  </li><li>
+    <a rel="me" href="" target="_blank" title="">
+      <span class="grey fa-brands fa- fa-lg"></span>
+    </a>
+  </li>
+  <li>
+    <a href="/feed.xml" target="_blank" title="Subscribe to syndication feed">
+      <svg class="svg-icon grey" viewbox="0 0 16 16">
+        <path d="M12.8 16C12.8 8.978 7.022 3.2 0 3.2V0c8.777 0 16 7.223 16 16h-3.2zM2.194
+          11.61c1.21 0 2.195.985 2.195 2.196 0 1.21-.99 2.194-2.2 2.194C.98 16 0 15.017 0
+          13.806c0-1.21.983-2.195 2.194-2.195zM10.606
+          16h-3.11c0-4.113-3.383-7.497-7.496-7.497v-3.11c5.818 0 10.606 4.79 10.606 10.607z"
+        />
+      </svg>
+    </a>
+  </li>
+</ul>
+</div>
+
+  </div>
+
+</footer>
+
+</body>
+
+</html>
