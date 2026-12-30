@@ -8,7 +8,7 @@ I'm a Machine Learning Engineer at Hugging Face, where I'm one of the core maint
 
 ## It started with a broken URL
 
-In November 2020 I created a Hugging Face account, and wrote [a note about it](/til/2020/11/26/huggingface-signup.html). The next day I sent my first pull request, to fix the URLs with backslashes on Windows. Four months later I joined the team.
+In November 2020 I created a Hugging Face account, and wrote [a note about it](/til/2020/11/26/huggingface-signup.html). The next day I sent my first pull request, to fix the URLs with backslashes on Windows. Less than three months later I was working with the team, and I never left.
 
 ## Before that, physics
 

@@ -5,7 +5,7 @@ languages: "Catalan, Spanish, English, Portuguese and French"
 work:
   - company: "Hugging Face"
     position: "Machine Learning Engineer"
-    dates: "April 2021 to present"
+    dates: "February 2021 to present (as a contractor until October 2021)"
     details: |
       - [TRL](https://github.com/huggingface/trl), post-training of language models: core maintainer
       - [smolagents](https://github.com/huggingface/smolagents), agents that think in code: core maintainer
