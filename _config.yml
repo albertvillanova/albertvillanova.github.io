@@ -45,6 +45,7 @@ minima:
   date_format: "%-d %B %Y" #  "%Y-%m-%d"  # "%b %-d, %Y"  # default
   social_links:
     - { title: GitHub, icon: github, url: "https://github.com/albertvillanova" }
+    - { title: Hugging Face, icon: hugging-face, url: "https://huggingface.co/albertvillanova" }
     - { title: LinkedIn, icon: linkedin, url: "https://www.linkedin.com/in/albertvillanova/" }
     - { title: X, icon: x-twitter, url: "https://x.com/avillanovamoral" }
     - { title: Stack Overflow, icon: stack-overflow, url: "https://stackoverflow.com/users/4274763/albert-villanova-del-moral" }
