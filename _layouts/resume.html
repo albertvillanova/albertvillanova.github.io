@@ -1,94 +1,50 @@
 ---
 layout: base
 ---
-<link rel="stylesheet" href="/assets/css/style.css">
-{% assign experiences = site.data.resume.work %}
-{% assign educations = site.data.resume.education %}
-<article class="post">
+{%- assign cv = site.data.resume -%}
+<article class="post resume">
 
-  <img class="avatar" src="{{ site.baseurl }}/assets/images/avatar.jpg" alt="profile picture" />
+  <img class="avatar" src="{{ '/assets/images/avatar.jpg' | relative_url }}" alt="{{ cv.name }}">
 
   <header class="post-header">
-    <h1 class="post-title">{{ site.data.resume.basics.name }}</h1>
+    <h1 class="post-title">{{ cv.name }}</h1>
   </header>
 
   <div class="post-content">
-    {{ site.data.resume.basics.label }}
+    <p>{{ cv.headline }}</p>
+
+    <h2><i class="fas fa-briefcase"></i> Experience</h2>
+    {%- for work in cv.work %}
+    <h3>{{ work.position }}, {{ work.company }}</h3>
+    <p class="post-meta">{{ work.dates }}</p>
+    {{ work.details | markdownify }}
+    {%- endfor %}
+
+    <h2><i class="fas fa-file-lines"></i> Selected publications</h2>
+    <ul>
+      {%- for paper in cv.publications %}
+      <li><a href="{{ paper.url }}">{{ paper.title }}</a> ({{ paper.venue }})</li>
+      {%- endfor %}
+    </ul>
+
+    <h2><i class="fas fa-graduation-cap"></i> Education</h2>
+    {%- for education in cv.education %}
+    <h3>{{ education.title }}</h3>
+    <p class="post-meta">{{ education.institution }}, {{ education.dates }}</p>
+    {%- if education.details %}
+    {{ education.details | markdownify }}
+    {%- endif %}
+    {%- endfor %}
+
+    <h2><i class="fas fa-certificate"></i> Certifications</h2>
+    <ul>
+      {%- for certification in cv.certifications %}
+      <li><a href="{{ certification.url }}">{{ certification.name }}</a> ({{ certification.dates }})</li>
+      {%- endfor %}
+    </ul>
+
+    <h2><i class="fas fa-language"></i> Languages</h2>
+    <p>{{ cv.languages }}</p>
   </div>
-
-
-  {% if experiences %}
-  <section class="section experiences-section">
-  <h2 class="section-title">
-    <span class="fa-stack fa-xs">
-      <i class="fa fa-circle fa-stack-2x"></i>
-      <i class="fa fa-briefcase fa-stack-1x fa-inverse"></i>
-    </span>Experience</h2>
-    <ul>
-    {% for work in experiences %}
-      <li>{{ work.position }}
-        <ul>
-          <li>{{ work.company }}</li>
-          <li>From {{ work.startDate | date: "%Y-%m" }} to
-            {% if work.endDate %}{{ work.endDate | date: "%Y-%m" }}
-            {% else %}Present
-            {% endif %}
-          </li>
-              {% if work.details %}
-    <div class="details">
-      {{ work.details | markdownify }}
-    </div><!--//details-->
-    {% endif %}
-        </ul>
-      </li>
-    {% endfor %}
-    </ul>
-  </section>
-  {% endif %}
-
-  {% if educations %}
-  <section class="section experiences-section">
-  <h2 class="section-title">
-    <span class="fa-stack fa-xs">
-      <i class="fa fa-circle fa-stack-2x"></i>
-      <i class="fa fa-graduation-cap fa-stack-1x fa-inverse"></i>
-    </span>Education</h2>
-    <ul>
-    {% for education in educations %}
-      <li>{{ education.studyType }}, {{ education.area }}
-        <ul>
-          <li>{{ education.institution }}</li>
-          <li>{{ education.endDate }}</li>
-          {% if education.details %}
-          <div class="details">
-            {{ education.details | markdownify }}
-          </div><!--//details-->
-          {% endif %}
-        </ul>
-      </li>
-    {% endfor %}
-    </ul>
-  </section>
-  {% endif %}
-
-  <section class="section experiences-section">
-  <h2 class="section-title">
-    <span class="fa-stack fa-xs">
-      <i class="fa fa-circle fa-stack-2x"></i>
-      <i class="fa fa-certificate fa-stack-1x fa-inverse"></i>
-    </span>Certifications</h2>
-    <ul>
-    {% for certification in site.data.resume.certification %}
-      <li>{{ certification.name }}
-        <ul>
-          <li>{{ certification.fromDate }}</li>
-<!--          <li>Licence: {{ certification.license_number }}</li>-->
-<!--          <li><a href="{{ certification.url }}">Certificate</a></li>-->
-          <li>Certificate: <a href="{{ certification.url }}">{{ certification.license_number }}</a></li>
-        </ul>
-      </li>
-    {% endfor %}
-    </ul>
-  </section>
 
 </article>
